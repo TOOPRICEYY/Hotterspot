@@ -1,0 +1,8 @@
+== route_default ==
+   route to: default
+destination: default
+       mask: default
+  interface: bridge100
+      flags: <UP,DONE,CLONING,STATIC,IFSCOPE,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500     -1164 

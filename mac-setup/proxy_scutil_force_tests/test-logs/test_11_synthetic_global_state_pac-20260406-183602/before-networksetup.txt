@@ -1,0 +1,79 @@
+== networksetup -listnetworkserviceorder ==
+An asterisk (*) denotes that a network service is disabled.
+(1) Wi-Fi
+(Hardware Port: Wi-Fi, Device: en0)
+
+(2) AdHoc
+(Hardware Port: Loopback, Device: lo0)
+
+(3) USB 10/100/1000 LAN
+(Hardware Port: USB 10/100/1000 LAN, Device: en7)
+
+(4) iPhone USB
+(Hardware Port: iPhone USB, Device: en8)
+
+(5) VPN
+(Hardware Port: com.fortinet.forticlient.macos.vpn, Device: )
+
+
+== launchctl proxy env ==
+HTTP_PROXY=
+HTTPS_PROXY=
+ALL_PROXY=
+NO_PROXY=
+http_proxy=
+https_proxy=
+all_proxy=
+no_proxy=
+
+== scutil --nwi ==
+Network information
+
+IPv4 network interface information
+   No IPv4 states found
+
+   REACH : flags 0x00000000 (Not Reachable)
+
+IPv6 network interface information
+   No IPv6 states found
+
+
+   REACH : flags 0x00000000 (Not Reachable)
+
+== route -n get default ==
+   route to: default
+destination: default
+       mask: default
+  interface: bridge100
+      flags: <UP,DONE,CLONING,STATIC,IFSCOPE,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500     -1378 
+
+== route -n get 192.168.2.5 ==
+   route to: 192.168.2.5
+destination: 192.168.2.5
+  interface: bridge100
+      flags: <UP,HOST,DONE,LLINFO,WASCLONED,IFSCOPE,IFREF,ROUTER>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0  41710687        13         9         0      1500      1181 
+
+== service: AdHoc ==
+Enabled
+Manual Configuration
+IP address: 127.0.0.1
+Subnet mask: 255.0.0.0
+Router: (null)
+Enabled: No
+Server: 192.168.2.5
+Port: 9877
+Authenticated Proxy Enabled: 0
+Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+URL: (null)
+Enabled: No

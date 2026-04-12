@@ -1,0 +1,99 @@
+== scutil dynamic store ==
+  subKey [0] = State:/Network/Global/DNS
+  subKey [1] = State:/Network/Global/Proxies
+  No such key
+  No such key
+<dictionary> {
+  __CONFIGURATION_ID__ : Default: 0
+  __FLAGS__ : 0
+  __ORDER__ : 0
+}
+<dictionary> {
+  ProxyAutoConfigEnable : 1
+  ProxyAutoConfigURLString : http://192.168.2.5:8088/wpad.dat
+}
+  subKey [0] = State:/Network/Service/AB114FB7-4158-42C6-B6B3-04E65BBF500E/IPv4
+  subKey [0] = State:/Network/Service/0D48BF71-EB3E-437E-BB5A-1418371BF953/IPv6
+  subKey [1] = State:/Network/Service/1F3D958D-84CB-4B6C-BF05-58F9E3292FAD/IPv6
+  subKey [2] = State:/Network/Service/2BF26EC1-0696-42EF-A4FE-F2B8EE14EC51/IPv6
+  subKey [3] = State:/Network/Service/40F4BB2E-8FB1-4537-93E6-4C90908A41B2/IPv6
+  subKey [4] = State:/Network/Service/5078E8A1-2580-463A-8868-20BADE64208E/IPv6
+  subKey [5] = State:/Network/Service/82DB7252-BCF8-42BF-A6FA-3FBF1BE99C24/IPv6
+  subKey [6] = State:/Network/Service/9D49410C-83A5-4E5E-9C46-4A80BEBFA498/IPv6
+  subKey [7] = State:/Network/Service/FACEFF3B-A088-4B0B-BB98-31C7AE23959F/IPv6
+  no keys.
+  subKey [0] = State:/Network/Interface/anpi0/Link
+  subKey [1] = State:/Network/Interface/anpi1/Link
+  subKey [2] = State:/Network/Interface/anpi2/Link
+  subKey [3] = State:/Network/Interface/ap1/Link
+  subKey [4] = State:/Network/Interface/awdl0/Link
+  subKey [5] = State:/Network/Interface/bridge0/Link
+  subKey [6] = State:/Network/Interface/bridge100/Link
+  subKey [7] = State:/Network/Interface/en0/Link
+  subKey [8] = State:/Network/Interface/en1/Link
+  subKey [9] = State:/Network/Interface/en2/Link
+  subKey [10] = State:/Network/Interface/en3/Link
+  subKey [11] = State:/Network/Interface/en4/Link
+  subKey [12] = State:/Network/Interface/en5/Link
+  subKey [13] = State:/Network/Interface/en6/Link
+  subKey [14] = State:/Network/Interface/feth0/Link
+  subKey [15] = State:/Network/Interface/feth1/Link
+  subKey [0] = State:/Network/Interface/bridge100/IPv4
+  subKey [1] = State:/Network/Interface/feth0/IPv4
+  subKey [2] = State:/Network/Interface/lo0/IPv4
+  subKey [0] = State:/Network/Interface/ap1/IPv6
+  subKey [1] = State:/Network/Interface/awdl0/IPv6
+  subKey [2] = State:/Network/Interface/bridge100/IPv6
+  subKey [3] = State:/Network/Interface/llw0/IPv6
+  subKey [4] = State:/Network/Interface/lo0/IPv6
+  subKey [5] = State:/Network/Interface/utun0/IPv6
+  subKey [6] = State:/Network/Interface/utun1/IPv6
+  subKey [7] = State:/Network/Interface/utun2/IPv6
+  subKey [8] = State:/Network/Interface/utun3/IPv6
+  subKey [9] = State:/Network/Interface/utun4/IPv6
+  subKey [10] = State:/Network/Interface/utun5/IPv6
+  subKey [11] = State:/Network/Interface/utun6/IPv6
+  subKey [12] = State:/Network/Interface/utun7/IPv6
+<dictionary> {
+  Active : TRUE
+}
+<dictionary> {
+  Addresses : <array> {
+    0 : 192.168.2.1
+  }
+  BroadcastAddresses : <array> {
+    0 : 192.168.2.255
+  }
+  SubnetMasks : <array> {
+    0 : 255.255.255.0
+  }
+}
+<dictionary> {
+  Addresses : <array> {
+    0 : fe80::842f:57ff:fee4:ab64
+    1 : fd49:1fa6:54f9:b6f3:1c61:ef02:28bb:6094
+  }
+  Flags : <array> {
+    0 : 0
+    1 : 1088
+  }
+  PrefixLength : <array> {
+    0 : 64
+    1 : 64
+  }
+}
+<dictionary> {
+  Active : TRUE
+}
+  No such key
+<dictionary> {
+  Addresses : <array> {
+    0 : fe80::588b:baff:fed8:20d1
+  }
+  Flags : <array> {
+    0 : 0
+  }
+  PrefixLength : <array> {
+    0 : 64
+  }
+}

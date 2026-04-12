@@ -1,0 +1,17 @@
+== networkserviceorder ==
+An asterisk (*) denotes that a network service is disabled.
+(1) Wi-Fi
+(Hardware Port: Wi-Fi, Device: en0)
+
+(2) AdHoc
+(Hardware Port: Loopback, Device: lo0)
+
+(3) USB 10/100/1000 LAN
+(Hardware Port: USB 10/100/1000 LAN, Device: en7)
+
+(4) iPhone USB
+(Hardware Port: iPhone USB, Device: en8)
+
+(5) VPN
+(Hardware Port: com.fortinet.forticlient.macos.vpn, Device: )
+

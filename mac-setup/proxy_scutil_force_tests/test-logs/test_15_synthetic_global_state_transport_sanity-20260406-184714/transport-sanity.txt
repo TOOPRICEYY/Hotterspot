@@ -1,0 +1,70 @@
+== nc 127.0.0.1:9877 ==
+Connection to 127.0.0.1 port 9877 [tcp/*] succeeded!
+
+== nc 192.168.2.5:8088 ==
+nc: connectx to 192.168.2.5 port 8088 (tcp) failed: Operation timed out
+command_exit=1
+
+== nc 192.168.2.5:9876 ==
+Connection to 192.168.2.5 port 9876 [tcp/sd] succeeded!
+
+== curl PAC ==
+curl: (28) Connection timed out after 3000 milliseconds
+command_exit=28
+
+== curl HTTP via localhost proxy ==
+HTTP/1.1 200 OK
+Date: Mon, 06 Apr 2026 22:47:41 GMT
+Content-Type: text/html
+Connection: close
+Server: cloudflare
+Last-Modified: Tue, 24 Mar 2026 22:06:31 GMT
+Allow: GET, HEAD
+Accept-Ranges: bytes
+cf-cache-status: MISS
+CF-RAY: 9e8455f47efaacae-ORD
+
+
+== curl HTTPS via localhost proxy ==
+HTTP/1.0 200 Connection established
+Server: BaseHTTP/0.6 Python/3.10.4
+Date: Mon, 06 Apr 2026 22:47:41 GMT
+
+HTTP/2 200 
+date: Mon, 06 Apr 2026 22:47:42 GMT
+content-type: text/html
+server: cloudflare
+last-modified: Tue, 24 Mar 2026 22:07:32 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+cf-cache-status: MISS
+cf-ray: 9e8455f6ffdde819-ORD
+
+
+== curl HTTP via SOCKS ==
+HTTP/1.1 200 OK
+Date: Mon, 06 Apr 2026 22:47:42 GMT
+Content-Type: text/html
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Tue, 24 Mar 2026 22:06:31 GMT
+Allow: GET, HEAD
+Accept-Ranges: bytes
+Age: 0
+cf-cache-status: HIT
+CF-RAY: 9e8455f9180c86da-ORD
+
+
+== curl HTTPS via SOCKS ==
+HTTP/2 200 
+date: Mon, 06 Apr 2026 22:47:42 GMT
+content-type: text/html
+server: cloudflare
+last-modified: Tue, 24 Mar 2026 22:07:32 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 0
+cf-cache-status: HIT
+cf-ray: 9e8455fbbb638158-ORD
+
+

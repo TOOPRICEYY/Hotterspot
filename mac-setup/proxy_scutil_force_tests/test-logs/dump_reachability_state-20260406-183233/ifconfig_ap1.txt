@@ -1,0 +1,8 @@
+== ifconfig_ap1 ==
+ap1: flags=8b63<UP,BROADCAST,SMART,RUNNING,PROMISC,ALLMULTI,SIMPLEX,MULTICAST> mtu 1500
+	options=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>
+	ether 5a:8b:ba:d8:20:d1
+	inet6 fe80::588b:baff:fed8:20d1%ap1 prefixlen 64 scopeid 0xd 
+	nd6 options=201<PERFORMNUD,DAD>
+	media: autoselect
+	status: active
