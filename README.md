@@ -37,6 +37,123 @@ While it's easiest to use this with websites, it's actually possible to tunnel a
 
 `ssh -o ProxyCommand='nc -X 5 -x <IP>:9876 %h %p' user@host`
 
+# Mac OS Setup
+
+This repo now has two macOS modes:
+
+1. Recommended: route-based `tun2socks`
+2. Legacy: proxy-only `scutil` + `socat`
+
+In the current Internet Sharing + `bridge100` + `lo0` architecture, the proxy-only approach is not sufficient for Apple-native apps. It can still work for Chromium/Electron-style clients, but native CFNetwork apps remain unreliable. `tun2socks` is the supported default for that topology.
+
+### Dependencies
+
+**tun2socks**
+
+Use the official [`xjasonlyu/tun2socks`](https://github.com/xjasonlyu/tun2socks) binary. The macOS flow here is based on the official docs:
+
+- [Examples](https://github.com/xjasonlyu/tun2socks/wiki/Examples)
+- [DNS Configuration](https://github.com/xjasonlyu/tun2socks/wiki/DNS-Configuration)
+
+**socat**
+
+Only needed for the legacy proxy-only path:
+
+```sh
+brew install socat
+```
+
+### One-time setup
+
+1. Go to **System Settings > General > Sharing > Internet Sharing**
+2. Set the shared connection source to **AdHoc**, shared over **Wi-Fi**
+3. Enable **Internet Sharing**
+
+### Recommended Mode: tun2socks
+
+This mode is designed for the architecture where:
+
+- the Mac uses Internet Sharing and reaches the iPhone over `bridge100`
+- the iPhone hosts the real SOCKS proxy at `192.168.2.5:9876`
+- the Mac needs a route-based solution instead of per-app proxy settings
+
+Default entry points:
+
+- [mac-setup/start.sh](./mac-setup/start.sh)
+- [mac-setup/stop.sh](./mac-setup/stop.sh)
+
+These default to the `tun2socks` path.
+
+What the start path does:
+
+- launches `tun2socks` bound to `bridge100`
+- creates and configures a `utun` device
+- installs split routes for tunneled traffic
+- clears old global proxy overrides
+- synthesizes `State:/Network/Global/IPv4` and `DNS` so macOS stops reporting the system as offline
+
+Usage:
+
+```sh
+bash mac-setup/start.sh
+```
+
+Stop it with:
+
+```sh
+bash mac-setup/stop.sh
+```
+
+Direct script entry points are also available:
+
+- [mac-setup/start-tun2socks.sh](./mac-setup/start-tun2socks.sh)
+- [mac-setup/stop-tun2socks.sh](./mac-setup/stop-tun2socks.sh)
+
+Default assumptions:
+
+- upstream interface: `bridge100`
+- Mac hotspot address: `192.168.2.1`
+- iPhone SOCKS proxy: `192.168.2.5:9876`
+- DNS servers: `1.1.1.1 1.0.0.1 8.8.8.8`
+- tun device: `utun233`
+
+Common overrides:
+
+```sh
+UPSTREAM_INTERFACE=bridge100 \
+SOCKS_PROXY_HOST=192.168.2.5 \
+SOCKS_PROXY_PORT=9876 \
+DNS_SERVERS="1.1.1.1 8.8.8.8" \
+TUN_DEVICE=utun233 \
+bash mac-setup/start.sh
+```
+
+Notes:
+
+- PAC is not used here. In this topology the Mac could not reach the iPhone PAC server on `192.168.2.5:8088`.
+- If `tun2socks` is not on `PATH`, set `TUN2SOCKS_BIN=/absolute/path/to/tun2socks`.
+
+### Legacy Mode: Proxy-only
+
+This is the original `scutil` + `socat` path. It is kept for compatibility and lightweight testing, but it is not the recommended mode for Apple-native apps.
+
+Run it explicitly with:
+
+```sh
+bash mac-setup/start.sh legacy
+```
+
+Stop it with:
+
+```sh
+bash mac-setup/stop.sh legacy
+```
+
+Direct legacy scripts are also available:
+
+- [mac-setup/start-legacy-proxy.sh](./mac-setup/start-legacy-proxy.sh)
+- [mac-setup/stop-legacy-proxy.sh](./mac-setup/stop-legacy-proxy.sh)
+
 # Troubleshooting
 
 ## Doesn't work with an ad-hoc network on macOS
