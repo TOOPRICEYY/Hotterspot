@@ -3,8 +3,8 @@ set -euo pipefail
 
 sudo networksetup -createnetworkservice AdHoc lo0 >/dev/null 2>&1 || true
 sudo networksetup -setnetworkserviceenabled AdHoc on
-sudo networksetup -setmanual AdHoc 192.168.1.1 255.255.255.255
 sudo networksetup -setmanual AdHoc 127.0.0.1 255.0.0.0
+sudo ifconfig lo0 inet 127.0.0.1 netmask 255.0.0.0 up || sudo ifconfig lo0 127.0.0.1 255.0.0.0
 
 sudo scutil <<'EOF'
 d.init

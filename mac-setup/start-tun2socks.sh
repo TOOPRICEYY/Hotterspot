@@ -6,6 +6,7 @@ source "$SCRIPT_DIR/tun2socks-lib.sh"
 
 require_command "$TUN2SOCKS_BIN"
 require_command ifconfig
+require_command networksetup
 require_command route
 require_command scutil
 
@@ -24,8 +25,8 @@ state_dir_init
 
 sudo networksetup -createnetworkservice AdHoc lo0 >/dev/null 2>&1 || true
 sudo networksetup -setnetworkserviceenabled AdHoc on
-sudo networksetup -setmanual AdHoc 192.168.1.1 255.255.255.255
 sudo networksetup -setmanual AdHoc 127.0.0.1 255.0.0.0
+sudo ifconfig lo0 inet 127.0.0.1 netmask 255.0.0.0 up || sudo ifconfig lo0 127.0.0.1 255.0.0.0
 
 if is_tun2socks_running; then
   echo "tun2socks is already running (pid $(<"$TUN2SOCKS_PID_FILE"))." >&2
@@ -38,6 +39,7 @@ rm -f "$TUN2SOCKS_PID_FILE" "$TUN2SOCKS_ENV_FILE"
 clear_dynamic_proxy_state
 clear_launchctl_proxy_env
 
+wait_for_upstream_interface
 start_tun2socks_process
 wait_for_interface "$TUN_DEVICE"
 configure_tun_interface

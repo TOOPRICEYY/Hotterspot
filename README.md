@@ -137,6 +137,32 @@ Notes:
 
 This is the original `scutil` + `socat` path. It is kept for compatibility and lightweight testing, but it is not the recommended mode for Apple-native apps.
 
+There is also a Swift menu-bar app that wraps this legacy mode and adds link health monitoring plus recovery:
+
+- [mac-setup/LegacyProxyApp](./mac-setup/LegacyProxyApp)
+
+Build and run it with:
+
+```sh
+cd mac-setup/LegacyProxyApp
+bash build-app.sh
+open "Hotterspot.app"
+```
+
+Build a local installer package with:
+
+```sh
+cd mac-setup/LegacyProxyApp
+bash build-installer.sh
+open "dist/Hotterspot Installer.pkg"
+```
+
+The app applies the same `AdHoc` service and global HTTP/HTTPS proxy state as `start-legacy-proxy.sh`, owns the `socat` forwarding process, verifies `scutil --proxy`, and restarts the local forwarder if the listener process exits. Normal health checks do not create synthetic proxy traffic and do not directly probe the phone-side proxy. Automatic recovery does not ask for admin credentials; use **Recover Now** for privileged proxy-state repair.
+
+The app writes runtime logs to `~/Library/Logs/LegacyProxyApp/legacy-proxy.log`, including `socat` exit status and stderr/stdout.
+
+If a legacy root-owned `socat` is already listening on `127.0.0.1:9877`, the app adopts that listener as an external forwarder instead of trying to kill or replace it.
+
 Run it explicitly with:
 
 ```sh

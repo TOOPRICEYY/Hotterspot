@@ -1,0 +1,5 @@
+.build/
+Legacy Proxy.app/
+Hotterspot.app/
+dist/
+installer-root/

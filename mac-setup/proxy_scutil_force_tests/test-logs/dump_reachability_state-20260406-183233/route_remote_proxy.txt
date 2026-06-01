@@ -1,7 +1,0 @@
-== route_remote_proxy ==
-   route to: 192.168.2.5
-destination: 192.168.2.5
-  interface: bridge100
-      flags: <UP,HOST,DONE,LLINFO,WASCLONED,IFSCOPE,IFREF,ROUTER>
- recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
-       0         0  44491379        17        15         0      1500      1186 

@@ -12,6 +12,8 @@ TUN2SOCKS_LOG_FILE="$TUN2SOCKS_STATE_DIR/tun2socks.log"
 UPSTREAM_INTERFACE="${UPSTREAM_INTERFACE:-bridge100}"
 UPSTREAM_ADDRESS="${UPSTREAM_ADDRESS:-192.168.2.1}"
 UPSTREAM_NETMASK="${UPSTREAM_NETMASK:-255.255.255.0}"
+UPSTREAM_WAIT_ATTEMPTS="${UPSTREAM_WAIT_ATTEMPTS:-80}"
+UPSTREAM_WAIT_SLEEP_S="${UPSTREAM_WAIT_SLEEP_S:-0.25}"
 SOCKS_PROXY_HOST="${SOCKS_PROXY_HOST:-192.168.2.5}"
 SOCKS_PROXY_PORT="${SOCKS_PROXY_PORT:-9876}"
 SOCKS_PROXY_URL="${SOCKS_PROXY_URL:-socks5://$SOCKS_PROXY_HOST:$SOCKS_PROXY_PORT}"
@@ -74,6 +76,8 @@ TUN2SOCKS_LOG_FILE=$(quote_sh "$TUN2SOCKS_LOG_FILE")
 UPSTREAM_INTERFACE=$(quote_sh "$UPSTREAM_INTERFACE")
 UPSTREAM_ADDRESS=$(quote_sh "$UPSTREAM_ADDRESS")
 UPSTREAM_NETMASK=$(quote_sh "$UPSTREAM_NETMASK")
+UPSTREAM_WAIT_ATTEMPTS=$(quote_sh "$UPSTREAM_WAIT_ATTEMPTS")
+UPSTREAM_WAIT_SLEEP_S=$(quote_sh "$UPSTREAM_WAIT_SLEEP_S")
 SOCKS_PROXY_HOST=$(quote_sh "$SOCKS_PROXY_HOST")
 SOCKS_PROXY_PORT=$(quote_sh "$SOCKS_PROXY_PORT")
 SOCKS_PROXY_URL=$(quote_sh "$SOCKS_PROXY_URL")
@@ -108,6 +112,36 @@ wait_for_interface() {
   done
 
   echo "Timed out waiting for interface $iface" >&2
+  return 1
+}
+
+interface_has_ipv4_address() {
+  local iface="$1"
+  local address="$2"
+
+  ifconfig "$iface" 2>/dev/null | awk -v address="$address" '
+    $1 == "inet" && $2 == address { found = 1 }
+    END { exit found ? 0 : 1 }
+  '
+}
+
+wait_for_upstream_interface() {
+  local attempts="${1:-$UPSTREAM_WAIT_ATTEMPTS}"
+  local sleep_s="${2:-$UPSTREAM_WAIT_SLEEP_S}"
+  local i
+
+  for ((i = 0; i < attempts; i += 1)); do
+    if ifconfig "$UPSTREAM_INTERFACE" >/dev/null 2>&1 \
+      && interface_has_ipv4_address "$UPSTREAM_INTERFACE" "$UPSTREAM_ADDRESS"; then
+      return 0
+    fi
+    sleep "$sleep_s"
+  done
+
+  cat >&2 <<EOF
+Timed out waiting for $UPSTREAM_INTERFACE with address $UPSTREAM_ADDRESS.
+Enable Internet Sharing for the AdHoc service and wait for macOS to create the $UPSTREAM_INTERFACE bridge before starting tun2socks.
+EOF
   return 1
 }
 
